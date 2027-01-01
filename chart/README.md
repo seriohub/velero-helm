@@ -54,6 +54,7 @@ Velero User Interface: a friendly UI and dashboard for Velero
 | apiService.deployment.storage.enabled | bool | `false` | Enable persistent volume for the API |
 | apiService.deployment.storage.resources | object | `{"requests":{"storage":"100Mi"}}` | Storage requests (size) |
 | apiService.deployment.storage.storageClassName | string | `""` | Storage class name to use |
+| apiService.deployment.strategy | object | `{}` | Deployment strategy for the API deployment. Unset uses the Kubernetes default (RollingUpdate 25%/25%). For single-replica deployments backed by a persistent volume, prefer maxSurge: 0 / maxUnavailable: 1 so the old pod releases the volume before the new pod starts. |
 | apiService.deployment.tolerations | list | `[]` | Tolerations for the pod |
 | apiService.deployment.volumeMounts | list | `[]` | volumeMounts for additional volumes |
 | apiService.deployment.volumes | list | `[]` | Volumes definitions |

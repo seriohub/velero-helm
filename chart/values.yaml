@@ -109,6 +109,12 @@ apiService:
     # -- Number of replicas of the API deployment
     replicas: 1
 
+    # -- Deployment strategy for the API deployment. Unset uses the Kubernetes
+    # default (RollingUpdate 25%/25%). For single-replica deployments backed by
+    # a persistent volume, prefer maxSurge: 0 / maxUnavailable: 1 so the old pod
+    # releases the volume before the new pod starts.
+    strategy: {}
+
   # ConConfiguration parameters for the API logicfig
   config:
     # -- Token expiration in minutes after creation
